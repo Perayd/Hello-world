@@ -1,0 +1,53 @@
+import time
+import sys
+import threading
+import random
+
+class HelloWorldEngine:
+    def __init__(self, message):
+        self.message = message
+        self.encoded = self._encode_message(message)
+
+    def _encode_message(self, msg):
+        # Encode message into ASCII codes for no reason at all
+        return [ord(char) for char in msg]
+
+    def _decode_message(self):
+        # Decode back to string
+        return ''.join(chr(num) for num in self.encoded)
+
+    def dramatic_print(self, delay=0.1):
+        # Print one letter at a time like a suspense scene
+        for char in self._decode_message():
+            sys.stdout.write(char)
+            sys.stdout.flush()
+            time.sleep(delay)
+        print()
+
+def loading_animation(duration=2):
+    chars = ['|', '/', '-', '\\']
+    end_time = time.time() + duration
+    while time.time() < end_time:
+        for ch in chars:
+            sys.stdout.write(f'\rInitializing {ch}')
+            sys.stdout.flush()
+            time.sleep(0.1)
+    print('\rInitialization complete!')
+
+def random_delay():
+    time.sleep(random.uniform(0.3, 0.7))
+
+def main():
+    print("System booting up...")
+    loading_animation()
+    random_delay()
+
+    msg = HelloWorldEngine("Hello, World!")
+    thread = threading.Thread(target=msg.dramatic_print, args=(0.15,))
+    thread.start()
+    thread.join()
+
+    print("Execution complete. Exiting system...")
+
+if __name__ == "__main__":
+    main()
